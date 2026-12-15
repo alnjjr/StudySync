@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudySync by Ahmed Alnajjar</title>
+  <meta name="claude:search" content="StudySync by Ahmed Alnajjar is an AP Computer Science Principles student project: a student productivity web app for organizing assignments, study sessions, exams and subjects. Students add and complete homework, plan study time, view a monthly calendar and track their progress. Clean navy and blue design similar to a planner or to-do app like Todoist.">
+  <meta name="description" content="StudySync helps students organize assignments, study sessions, exams and progress in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Icon set (simple line icons, reused with <use href="#i-name">) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+      <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 17v-5M11 17V6M16 17v-8M21 17v-3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H20v15H6.5A1.5 1.5 0 0 0 5 19.5v-15z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H20"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h12l-2 4 2 4H5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5.5 5h13L21 13v6H3v-6l2.5-8z"/></symbol>
+      <symbol id="i-logo" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="8" fill="#397BB5" stroke="none"/><path d="M10 16.5l4 4 8-9" stroke="#FFFFFF" stroke-width="3" fill="none"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+
+    <!-- ===== Sidebar navigation (laptops and large tablets) ===== -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard">
+        <svg class="brand-mark"><use href="#i-logo"/></svg>
+        <span class="brand-text">StudySync<small>by Ahmed Alnajjar</small></span>
+      </a>
+      <nav class="side-nav">
+        <a href="#dashboard" data-nav="dashboard"><svg class="icon"><use href="#i-dashboard"/></svg>Dashboard</a>
+        <a href="#tasks" data-nav="tasks"><svg class="icon"><use href="#i-tasks"/></svg>My Tasks</a>
+        <a href="#planner" data-nav="planner"><svg class="icon"><use href="#i-clock"/></svg>Study Planner</a>
+        <a href="#calendar" data-nav="calendar"><svg class="icon"><use href="#i-calendar"/></svg>Calendar</a>
+        <a href="#progress" data-nav="progress"><svg class="icon"><use href="#i-chart"/></svg>Progress</a>
+        <a href="#about" data-nav="about"><svg class="icon"><use href="#i-info"/></svg>About</a>
+      </nav>
+      <div class="side-foot">
+        <button type="button" class="side-subjects" data-action="manage-subjects">
+          <svg class="icon"><use href="#i-book"/></svg>Manage subjects
+        </button>
+        <p>Your data is saved in this browser.</p>
+      </div>
+    </aside>
+
+    <!-- ===== Top bar (phones and small tablets) ===== -->
+    <header class="topbar">
+      <a class="brand" href="#dashboard">
+        <svg class="brand-mark"><use href="#i-logo"/></svg>
+        <span class="brand-text">StudySync<small>by Ahmed Alnajjar</small></span>
+      </a>
+      <button type="button" class="icon-btn icon-btn-light" data-action="manage-subjects" aria-label="Manage subjects">
+        <svg class="icon"><use href="#i-book"/></svg>
+      </button>
+    </header>
+
+    <main class="main" id="main">
+      <div class="notice" id="storageNotice" hidden>
+        <svg class="icon"><use href="#i-alert"/></svg>
+        <span>Your browser is blocking local storage, so changes will be lost when you refresh the page.</span>
+      </div>
+
+      <!-- =================== DASHBOARD =================== -->
+      <section class="view" id="view-dashboard" data-view="dashboard">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow" id="todayLabel"></p>
+            <h1 id="welcomeTitle">Welcome back</h1>
+            <p class="subtle" id="welcomeText">Here is an overview of your schoolwork.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-primary" data-action="add-task">
+              <svg class="icon"><use href="#i-plus"/></svg>New assignment
+            </button>
+          </div>
+        </div>
+
+        <div class="getting-started card" id="gettingStarted" hidden>
+          <div>
+            <h2>Get started with StudySync</h2>
+            <p class="subtle">Add your first assignment, or load sample data to see how everything works. You can clear it any time from the Progress page.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-action="add-task">Add an assignment</button>
+            <button type="button" class="btn btn-secondary" data-action="load-sample">Load sample data</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat card"><p class="stat-label">Total assignments</p><p class="stat-value" id="dashTotal">0</p></div>
+          <div class="stat card"><p class="stat-label">Completed</p><p class="stat-value" id="dashCompleted">0</p></div>
+          <div class="stat card"><p class="stat-label">Pending</p><p class="stat-value" id="dashPending">0</p></div>
+          <div class="stat card">
+            <p class="stat-label">Academic progress</p>
+            <p class="stat-value" id="dashPercent">0%</p>
+            <div class="bar" aria-hidden="true"><span id="dashBar"></span></div>
+          </div>
+        </div>
+
+        <div class="quick card">
+          <h2 class="card-title">Quick access</h2>
+          <div class="quick-grid">
+            <button type="button" class="quick-btn" data-action="add-task"><svg class="icon"><use href="#i-tasks"/></svg>Add assignment</button>
+            <button type="button" class="quick-btn" data-action="add-session"><svg class="icon"><use href="#i-clock"/></svg>Plan study session</button>
+            <button type="button" class="quick-btn" data-action="add-event" data-type="exam"><svg class="icon"><use href="#i-flag"/></svg>Add exam</button>
+            <a class="quick-btn" href="#progress"><svg class="icon"><use href="#i-chart"/></svg>View progress</a>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Upcoming deadlines</h2>
+              <a class="link" href="#calendar">Open calendar</a>
+            </div>
+            <ul class="plain-list" id="dashUpcoming"></ul>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Today's study sessions</h2>
+              <a class="link" href="#planner">Open planner</a>
+            </div>
+            <ul class="plain-list" id="dashSessions"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== MY TASKS =================== -->
+      <section class="view" id="view-tasks" data-view="tasks" hidden>
+        <div class="page-head">
+          <div>
+            <h1>My Tasks</h1>
+            <p class="subtle">Add, edit and complete your assignments and homework.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-primary" data-action="add-task">
+              <svg class="icon"><use href="#i-plus"/></svg>New assignment
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" role="group" aria-label="Filter by status">
+            <button type="button" data-action="status-filter" data-status="all" aria-pressed="true">All <span id="countAll">0</span></button>
+            <button type="button" data-action="status-filter" data-status="pending" aria-pressed="false">Pending <span id="countPending">0</span></button>
+            <button type="button" data-action="status-filter" data-status="completed" aria-pressed="false">Completed <span id="countCompleted">0</span></button>
+          </div>
+          <label class="select-label">
+            <span class="sr-only">Filter by subject</span>
+            <select id="subjectFilter" aria-label="Filter by subject"></select>
+          </label>
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+
+      <!-- =================== STUDY PLANNER =================== -->
+      <section class="view" id="view-planner" data-view="planner" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Study Planner</h1>
+            <p class="subtle">Schedule focused study time for each subject.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-primary" data-action="add-session">
+              <svg class="icon"><use href="#i-plus"/></svg>New session
+            </button>
+          </div>
+        </div>
+
+        <div class="planner-summary" id="plannerSummary"></div>
+        <div id="sessionGroups"></div>
+        <div class="center-row">
+          <button type="button" class="btn btn-ghost" id="togglePast" data-action="toggle-past" hidden>Show past sessions</button>
+        </div>
+      </section>
+
+      <!-- =================== CALENDAR =================== -->
+      <section class="view" id="view-calendar" data-view="calendar" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Calendar</h1>
+            <p class="subtle">See exams, assignment deadlines and academic events by month.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-secondary" data-action="add-event" data-type="event">Add event</button>
+            <button type="button" class="btn btn-primary" data-action="add-event" data-type="exam">
+              <svg class="icon"><use href="#i-plus"/></svg>Add exam
+            </button>
+          </div>
+        </div>
+
+        <div class="cal-layout">
+          <div class="card cal-card">
+            <div class="cal-head">
+              <h2 id="calMonthLabel">Month</h2>
+              <div class="cal-nav">
+                <button type="button" class="btn btn-secondary btn-sm" data-action="cal-today">Today</button>
+                <button type="button" class="icon-btn" data-action="cal-prev" aria-label="Previous month"><svg class="icon"><use href="#i-left"/></svg></button>
+                <button type="button" class="icon-btn" data-action="cal-next" aria-label="Next month"><svg class="icon"><use href="#i-right"/></svg></button>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-assignment"></i>Assignment due</span>
+              <span><i class="dot dot-exam"></i>Exam</span>
+              <span><i class="dot dot-event"></i>Event</span>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+
+          <div class="cal-side">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title" id="dayPanelTitle">Selected day</h2>
+                <button type="button" class="icon-btn" data-action="add-event-on-day" aria-label="Add exam or event on this day"><svg class="icon"><use href="#i-plus"/></svg></button>
+              </div>
+              <ul class="plain-list" id="dayPanelList"></ul>
+            </div>
+            <div class="card">
+              <h2 class="card-title">Upcoming exams and events</h2>
+              <ul class="plain-list" id="upcomingEvents"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== PROGRESS =================== -->
+      <section class="view" id="view-progress" data-view="progress" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Progress</h1>
+            <p class="subtle">Every number here is calculated from the assignments you have entered.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat card"><p class="stat-label">Total assignments</p><p class="stat-value" id="progTotal">0</p></div>
+          <div class="stat card"><p class="stat-label">Completed</p><p class="stat-value" id="progCompleted">0</p></div>
+          <div class="stat card"><p class="stat-label">Pending</p><p class="stat-value" id="progPending">0</p></div>
+          <div class="stat card"><p class="stat-label">Completion rate</p><p class="stat-value" id="progPercent">0%</p></div>
+        </div>
+
+        <div class="two-col two-col-wide">
+          <div class="card">
+            <h2 class="card-title">Overall completion</h2>
+            <div class="donut-wrap" id="donutWrap"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Progress by subject</h2>
+            <div id="subjectBars"></div>
+          </div>
+        </div>
+
+        <div class="card data-card">
+          <div>
+            <h2 class="card-title">Your data</h2>
+            <p class="subtle">StudySync stores everything in this browser with localStorage. No account is needed.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" data-action="load-sample">Load sample data</button>
+            <button type="button" class="btn btn-danger-outline" data-action="clear-data">Clear all data</button>
+          </div>
+        </div>
+      </section>
+      <!-- =================== ABOUT =================== -->
+      <section class="view" id="view-about" data-view="about" hidden>
+        <div class="page-head">
+          <div>
+            <h1>About StudySync</h1>
+            <p class="subtle">An AP Computer Science Principles project by Ahmed Alnajjar.</p>
+          </div>
+        </div>
+
+        <div class="card about-card">
+          <h2>What it is</h2>
+          <p>StudySync is an all-in-one academic organization website for students. It brings assignments, study sessions, exams, subjects and progress tracking into one simple place, so students spend less time organizing and more time studying.</p>
+
+          <h2>Why it was created</h2>
+          <p>Students often keep homework in one app, exam dates in another and study plans in their heads, which makes deadlines easy to miss. Before building StudySync, Ahmed surveyed 33 students. The two most requested features were an assignment tracker and a study planner, each chosen by 20 of the 33 students. A simple design was the top reason students said they would keep using a tool, and "too complicated" was the most common complaint about tools they had tried.</p>
+
+          <h2>How it helps</h2>
+          <ul class="about-list">
+            <li><b>My Tasks</b> keeps every assignment with its subject, due date and priority, and shows what is pending or completed.</li>
+            <li><b>Study Planner</b> turns study time into scheduled sessions with a subject, date and time.</li>
+            <li><b>Calendar</b> shows exams, deadlines and academic events by month.</li>
+            <li><b>Progress</b> calculates completion from the student's own work, overall and by subject.</li>
+          </ul>
+
+          <div class="about-note">This is a student prototype built for an AP Computer Science Principles project. Everything you enter is stored in your own browser, not on a server, and no account is needed.</div>
+        </div>
+      </section>
+
+      <footer class="site-foot">StudySync by Ahmed Alnajjar · AP Computer Science Principles project · Student prototype</footer>
+    </main>
+
+    <!-- ===== Bottom tab bar (phones) ===== -->
+    <nav class="tabbar" aria-label="Main navigation">
+      <a href="#dashboard" data-nav="dashboard"><svg class="icon"><use href="#i-dashboard"/></svg><span>Home</span></a>
+      <a href="#tasks" data-nav="tasks"><svg class="icon"><use href="#i-tasks"/></svg><span>Tasks</span></a>
+      <a href="#planner" data-nav="planner"><svg class="icon"><use href="#i-clock"/></svg><span>Planner</span></a>
+      <a href="#calendar" data-nav="calendar"><svg class="icon"><use href="#i-calendar"/></svg><span>Calendar</span></a>
+      <a href="#progress" data-nav="progress"><svg class="icon"><use href="#i-chart"/></svg><span>Progress</span></a>
+      <a href="#about" data-nav="about"><svg class="icon"><use href="#i-info"/></svg><span>About</span></a>
+    </nav>
+  </div>
+
+  <!-- =================== DIALOGS =================== -->
+
+  <!-- Assignment form -->
+  <dialog class="modal" id="taskDialog" aria-labelledby="taskDialogTitle">
+    <form id="taskForm" novalidate>
+      <div class="modal-head">
+        <h2 id="taskDialogTitle">New assignment</h2>
+        <button type="button" class="icon-btn" data-action="close-dialog" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <div class="field">
+          <label for="taskTitle">Title</label>
+          <input id="taskTitle" name="title" type="text" maxlength="100" placeholder="e.g. Chapter 6 problem set" autocomplete="off">
+          <p class="field-error" data-error-for="title"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="taskSubject">Subject</label>
+            <select id="taskSubject" name="subject" data-subject-select></select>
+            <p class="field-error" data-error-for="subject"></p>
+          </div>
+          <div class="field">
+            <label for="taskDue">Due date</label>
+            <input id="taskDue" name="dueDate" type="date">
+            <p class="field-error" data-error-for="dueDate"></p>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Priority</legend>
+          <div class="radio-pills">
+            <label><input type="radio" name="priority" value="Low"><span>Low</span></label>
+            <label><input type="radio" name="priority" value="Medium" checked><span>Medium</span></label>
+            <label><input type="radio" name="priority" value="High"><span>High</span></label>
+          </div>
+          <p class="field-error" data-error-for="priority"></p>
+        </fieldset>
+        <div class="field">
+          <label for="taskDesc">Description <span class="optional">Optional</span></label>
+          <textarea id="taskDesc" name="description" rows="3" maxlength="500" placeholder="Add details, page numbers or instructions"></textarea>
+          <p class="field-error" data-error-for="description"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-action="close-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save assignment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Study session form -->
+  <dialog class="modal" id="sessionDialog" aria-labelledby="sessionDialogTitle">
+    <form id="sessionForm" novalidate>
+      <div class="modal-head">
+        <h2 id="sessionDialogTitle">New study session</h2>
+        <button type="button" class="icon-btn" data-action="close-dialog" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <div class="field">
+          <label for="sessionTitle">Session title</label>
+          <input id="sessionTitle" name="title" type="text" maxlength="100" placeholder="e.g. Review derivatives" autocomplete="off">
+          <p class="field-error" data-error-for="title"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="sessionSubject">Subject</label>
+            <select id="sessionSubject" name="subject" data-subject-select></select>
+            <p class="field-error" data-error-for="subject"></p>
+          </div>
+          <div class="field">
+            <label for="sessionDate">Date</label>
+            <input id="sessionDate" name="date" type="date">
+            <p class="field-error" data-error-for="date"></p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="sessionStart">Start time</label>
+            <input id="sessionStart" name="start" type="time">
+            <p class="field-error" data-error-for="start"></p>
+          </div>
+          <div class="field">
+            <label for="sessionEnd">End time</label>
+            <input id="sessionEnd" name="end" type="time">
+            <p class="field-error" data-error-for="end"></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-action="close-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save session</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Exam / event form -->
+  <dialog class="modal" id="eventDialog" aria-labelledby="eventDialogTitle">
+    <form id="eventForm" novalidate>
+      <div class="modal-head">
+        <h2 id="eventDialogTitle">New exam</h2>
+        <button type="button" class="icon-btn" data-action="close-dialog" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <fieldset class="field">
+          <legend>Type</legend>
+          <div class="radio-pills">
+            <label><input type="radio" name="type" value="exam" checked><span>Exam</span></label>
+            <label><input type="radio" name="type" value="event"><span>Academic event</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="eventTitle">Title</label>
+          <input id="eventTitle" name="title" type="text" maxlength="100" placeholder="e.g. Unit 4 test" autocomplete="off">
+          <p class="field-error" data-error-for="title"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="eventSubject">Subject <span class="optional" id="eventSubjectHint">Optional for events</span></label>
+            <select id="eventSubject" name="subject" data-subject-select></select>
+            <p class="field-error" data-error-for="subject"></p>
+          </div>
+          <div class="field">
+            <label for="eventDate">Date</label>
+            <input id="eventDate" name="date" type="date">
+            <p class="field-error" data-error-for="date"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="eventNotes">Notes <span class="optional">Optional</span></label>
+          <textarea id="eventNotes" name="notes" rows="2" maxlength="300" placeholder="Room, topics covered, what to bring"></textarea>
+          <p class="field-error" data-error-for="notes"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-action="close-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Subjects manager -->
+  <dialog class="modal" id="subjectsDialog" aria-labelledby="subjectsDialogTitle">
+    <div class="modal-head">
+      <h2 id="subjectsDialogTitle">Manage subjects</h2>
+      <button type="button" class="icon-btn" data-action="close-dialog" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <form id="subjectForm" class="inline-form" novalidate>
+        <div class="field">
+          <label for="subjectName">Add a subject</label>
+          <div class="input-with-btn">
+            <input id="subjectName" name="name" type="text" maxlength="30" placeholder="e.g. Spanish" autocomplete="off">
+            <button type="submit" class="btn btn-primary">Add</button>
+          </div>
+          <p class="field-error" data-error-for="name"></p>
+        </div>
+      </form>
+      <ul class="subject-list" id="subjectList"></ul>
+    </div>
+  </dialog>
+
+  <!-- Delete confirmation -->
+  <dialog class="modal modal-sm" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <h2 id="confirmTitle">Are you sure?</h2>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMessage"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-action="close-dialog">Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">Delete</button>
+    </div>
+  </dialog>
+
+  <!-- Success and error messages -->
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
